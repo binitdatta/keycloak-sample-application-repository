@@ -1,0 +1,87 @@
+/* VendorGate - "Bright Blue" Bootstrap 5 theme overrides */
+:root {
+    --bs-primary: #0d6efd;
+    --bs-primary-rgb: 13, 110, 253;
+    --vg-blue-950: #06122b;
+    --vg-blue-900: #0a1f44;
+    --vg-blue-700: #0b3d91;
+    --vg-blue-500: #0d6efd;
+    --vg-blue-300: #6ea8fe;
+    --vg-blue-100: #e7f1ff;
+}
+
+body {
+    background-color: #f5f8ff;
+}
+
+.navbar-vg {
+    background: linear-gradient(90deg, var(--vg-blue-950) 0%, var(--vg-blue-700) 100%);
+}
+
+.navbar-vg .navbar-brand,
+.navbar-vg .nav-link {
+    color: #ffffff !important;
+}
+
+.navbar-vg .nav-link.active {
+    color: var(--vg-blue-300) !important;
+    font-weight: 600;
+}
+
+.hero-vg {
+    background: radial-gradient(circle at top right, var(--vg-blue-700), var(--vg-blue-950) 65%);
+    color: #fff;
+    padding: 5rem 0;
+}
+
+.btn-primary {
+    background-color: var(--vg-blue-500);
+    border-color: var(--vg-blue-500);
+}
+
+.btn-primary:hover {
+    background-color: var(--vg-blue-700);
+    border-color: var(--vg-blue-700);
+}
+
+.btn-outline-light:hover {
+    color: var(--vg-blue-900);
+}
+
+.card-vg {
+    border: 1px solid var(--vg-blue-100);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(10, 31, 68, 0.06);
+}
+
+.badge-role {
+    background-color: var(--vg-blue-100);
+    color: var(--vg-blue-900);
+    font-weight: 500;
+}
+
+.footer-vg {
+    background-color: var(--vg-blue-950);
+    color: #b9c8e8;
+}
+
+.footer-vg a {
+    color: var(--vg-blue-300);
+}
+
+.tech-pill {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    margin: 0.15rem;
+    border-radius: 999px;
+    background-color: var(--vg-blue-100);
+    color: var(--vg-blue-900);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.arch-step {
+    border-left: 3px solid var(--vg-blue-500);
+    padding-left: 1rem;
+    margin-bottom: 1.25rem;
+}

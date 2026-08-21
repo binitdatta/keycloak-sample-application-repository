@@ -1,0 +1,9 @@
+/* Aurelia Financial - Keycloak 26.7.1 login branding */
+:root{--brand:#0B66C3;--brand2:#22B8D6;--nav:#071C33;--accent:#39D0C6;}
+html,body{min-height:100%}body{margin:0;background:linear-gradient(90deg,transparent 0 50%,rgba(255,255,255,.985) 50%),url('../img/hero.svg') center/cover fixed no-repeat!important;color:var(--nav)}
+body:after{content:'Secure access to financial services';position:fixed;left:5vw;bottom:6vh;width:36vw;max-width:520px;color:#ffffffe8;font:600 1.05rem/1.5 Arial,sans-serif;z-index:1}
+.pf-v5-c-login,.login-pf,.login-pf body{background:transparent!important}.pf-v5-c-login__container{width:min(100%,1120px)!important;margin:auto!important;padding:4vh 3vw!important}
+.pf-v5-c-login__main,.card-pf{width:min(92vw,500px)!important;margin-left:auto!important;border:1px solid #0a2a4618!important;border-radius:24px!important;background:#fffffff9!important;box-shadow:0 26px 70px #061d372e!important}
+#kc-header{width:min(92vw,500px)!important;margin-left:auto!important;text-align:left!important}#kc-header-wrapper{width:100%!important;min-height:84px!important;padding:0!important;margin:0 0 12px!important;color:transparent!important;font-size:0!important;background:url('../img/logo-dark.svg') left center/min(400px,88%) auto no-repeat!important}
+#kc-page-title{color:var(--nav)!important;font-weight:800!important;letter-spacing:-.02em!important}.pf-v5-c-form-control{border-radius:10px!important}.pf-v5-c-button.pf-m-primary,#kc-login{border-radius:10px!important;background:linear-gradient(135deg,var(--brand),var(--brand2))!important;border-color:transparent!important;font-weight:700!important;box-shadow:0 8px 18px #0b66c33d!important}a{color:var(--brand)!important}a:hover{color:var(--brand2)!important}
+@media(max-width:850px){body{background:linear-gradient(160deg,#071C33,#0B66C3 34%,#f7fbff 34%,#fff 100%)!important}body:after{display:none}.pf-v5-c-login__main,.card-pf,#kc-header{margin-left:auto!important;margin-right:auto!important}}

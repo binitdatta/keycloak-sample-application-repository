@@ -1,0 +1,202 @@
+/* Virelia Life Sciences — Keycloak 26.7.1
+   Branding-only login theme. */
+
+:root {
+    --virelia-deep: #062d35;
+    --virelia-deep-2: #084b52;
+    --virelia-teal: #0a7d78;
+    --virelia-mint: #49d0c6;
+    --virelia-light: #effbf8;
+    --virelia-border: #d7e8e4;
+    --virelia-muted: #60777a;
+}
+
+html,
+body,
+.login-pf,
+.login-pf body {
+    min-height: 100%;
+}
+
+body,
+.login-pf body {
+    margin: 0 !important;
+    background:
+        linear-gradient(90deg, rgba(3,29,34,.03), rgba(3,29,34,.12)),
+        url("../img/virelia-login-background.png") center center / cover fixed no-repeat !important;
+}
+
+/* Remove inherited Keycloak branding completely. */
+#kc-header-wrapper,
+#kc-header-wrapper *,
+.kc-logo-text,
+.kc-logo-text span,
+#kc-logo-wrapper,
+#kc-logo-wrapper *,
+.pf-v5-c-brand {
+    color: transparent !important;
+    text-shadow: none !important;
+    font-size: 0 !important;
+}
+
+#kc-header-wrapper {
+    width: 100% !important;
+    min-height: 76px !important;
+    padding: 0 !important;
+    margin: 0 0 8px !important;
+    background: none !important;
+    overflow: visible !important;
+}
+
+#kc-header-wrapper::before {
+    content: "" !important;
+    display: block !important;
+    width: 320px !important;
+    max-width: 86% !important;
+    height: 76px !important;
+    background: url("../img/virelia-logo-dark.svg") left center / contain no-repeat !important;
+}
+
+#kc-header-wrapper img,
+#kc-header-wrapper svg,
+#kc-header-wrapper .kc-logo-text {
+    display: none !important;
+}
+
+.pf-v5-c-login,
+.pf-v5-c-login__container {
+    background: transparent !important;
+}
+
+.pf-v5-c-login {
+    min-height: 100vh !important;
+}
+
+/* Place the real Keycloak form over the dark right-center area,
+   away from the large Virelia brand at left and shield at far-right. */
+.pf-v5-c-login__container {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5vh 3vw !important;
+    box-sizing: border-box !important;
+    transform: translateX(13vw);
+}
+
+#kc-header {
+    position: absolute !important;
+    top: 10vh !important;
+    left: 59vw !important;
+    width: min(480px, 84vw) !important;
+    z-index: 3 !important;
+}
+
+.pf-v5-c-login__main,
+.card-pf {
+    width: min(480px, 86vw) !important;
+    max-width: 480px !important;
+    margin: 94px 0 0 0 !important;
+    padding: 36px 40px 38px !important;
+    border: 1px solid rgba(255,255,255,.76) !important;
+    border-radius: 26px !important;
+    background: rgba(255,255,255,.975) !important;
+    box-shadow:
+        0 30px 86px rgba(1,20,26,.32),
+        0 4px 18px rgba(1,20,26,.11) !important;
+    backdrop-filter: blur(14px) !important;
+}
+
+#kc-page-title,
+.pf-v5-c-login__main-header .pf-v5-c-title {
+    color: var(--virelia-deep) !important;
+    font-size: 2rem !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.035em !important;
+}
+
+.pf-v5-c-form__label-text,
+.pf-v5-c-check__label {
+    color: #203f43 !important;
+    font-weight: 700 !important;
+}
+
+.pf-v5-c-form-control {
+    min-height: 48px !important;
+    border-radius: 11px !important;
+    border-color: #c8dcd7 !important;
+    background: #fbfefd !important;
+}
+
+.pf-v5-c-form-control:focus-within {
+    border-color: var(--virelia-teal) !important;
+    box-shadow: 0 0 0 4px rgba(10,125,120,.13) !important;
+}
+
+.pf-v5-c-button.pf-m-primary,
+#kc-login {
+    min-height: 48px !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, var(--virelia-teal), var(--virelia-mint)) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 10px 24px rgba(10,125,120,.24) !important;
+}
+
+.pf-v5-c-button.pf-m-primary:hover,
+#kc-login:hover {
+    filter: brightness(.96) !important;
+    transform: translateY(-1px) !important;
+}
+
+a {
+    color: var(--virelia-teal) !important;
+    font-weight: 650 !important;
+}
+
+a:hover {
+    color: #075c59 !important;
+}
+
+.pf-v5-c-alert {
+    border-radius: 12px !important;
+}
+
+#kc-info-wrapper,
+#kc-form-options,
+#kc-registration {
+    color: var(--virelia-muted) !important;
+}
+
+@media (max-width: 1000px) {
+    body,
+    .login-pf body {
+        background:
+            linear-gradient(160deg, #052c34 0%, #0a746f 34%, #effbf8 34%, #ffffff 100%) !important;
+    }
+
+    .pf-v5-c-login__container {
+        transform: none;
+        justify-content: center !important;
+        padding: 4vh 24px !important;
+    }
+
+    #kc-header {
+        position: static !important;
+        width: min(480px, 86vw) !important;
+        margin: 0 auto 10px !important;
+    }
+
+    #kc-header-wrapper::before {
+        background-image: url("../img/virelia-logo-light.svg") !important;
+    }
+
+    .pf-v5-c-login__main,
+    .card-pf {
+        margin: 0 auto !important;
+    }
+}

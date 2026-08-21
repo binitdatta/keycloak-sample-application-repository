@@ -1,0 +1,120 @@
+{
+  "realm": "vendorgate",
+  "enabled": true,
+  "displayName": "VendorGate",
+  "displayNameHtml": "<strong>VendorGate</strong> Vendor Access Portal",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginTheme": "keycloak",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 28800,
+  "roles": {
+    "realm": [
+      { "name": "vendor_admin", "description": "Full access to a vendor's own contacts, POs, and invoices" },
+      { "name": "vendor_user", "description": "Standard vendor portal access: view POs, submit invoices" },
+      { "name": "portal_viewer", "description": "Read-only access to a vendor's portal data" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "vendorgate-webapp",
+      "name": "VendorGate Web Application",
+      "description": "Confidential server-side Flask client using Authorization Code Flow + PKCE",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "change-me-client-secret",
+      "redirectUris": [
+        "http://localhost:5000/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:5000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5000/*",
+        "use.refresh.tokens": "true",
+        "access.token.lifespan": "300"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "profile",
+        "email",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "ana.reyes",
+      "email": "ana.reyes@nimbusindustrial.example",
+      "firstName": "Ana",
+      "lastName": "Reyes",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "ChangeMe123!", "temporary": true }
+      ],
+      "realmRoles": ["vendor_admin"]
+    },
+    {
+      "username": "sam.tucker",
+      "email": "sam.tucker@nimbusindustrial.example",
+      "firstName": "Sam",
+      "lastName": "Tucker",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "ChangeMe123!", "temporary": true }
+      ],
+      "realmRoles": ["vendor_user"]
+    },
+    {
+      "username": "lena.ortiz",
+      "email": "lena.ortiz@blueriverlogistics.example",
+      "firstName": "Lena",
+      "lastName": "Ortiz",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "ChangeMe123!", "temporary": true }
+      ],
+      "realmRoles": ["vendor_admin"]
+    },
+    {
+      "username": "raj.patel",
+      "email": "raj.patel@alcovepkg.example",
+      "firstName": "Raj",
+      "lastName": "Patel",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "ChangeMe123!", "temporary": true }
+      ],
+      "realmRoles": ["portal_viewer"]
+    }
+  ]
+}

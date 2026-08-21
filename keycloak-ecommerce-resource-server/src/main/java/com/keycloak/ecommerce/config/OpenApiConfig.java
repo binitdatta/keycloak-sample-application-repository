@@ -1,0 +1,20 @@
+package com.keycloak.ecommerce.config;
+
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+
+@OpenAPIDefinition(
+        info = @Info(title = "Keycloak Ecommerce Resource Server", version = "1.0.0",
+                description = "Products, Customers, Carts, Orders, Shipments, and Checkouts — secured by Keycloak 26 (OAuth2 / OIDC).")
+)
+@SecurityScheme(
+        name = "bearerAuth",
+        type = SecuritySchemeType.HTTP,
+        scheme = "bearer",
+        bearerFormat = "JWT"
+)
+public class OpenApiConfig {
+}

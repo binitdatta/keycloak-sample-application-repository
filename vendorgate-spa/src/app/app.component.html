@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-lg navbar-vg">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/">VendorGate <span class="badge-role ms-1">SPA</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" routerLink="/">Overview</a></li>
+        @if (auth.authenticated()) {
+          <li class="nav-item"><a class="nav-link" routerLink="/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/profile">Profile</a></li>
+          @if (auth.hasRole('vendor_admin')) {
+            <li class="nav-item"><a class="nav-link" routerLink="/admin">Admin</a></li>
+          }
+        }
+      </ul>
+      <ul class="navbar-nav">
+        @if (auth.authenticated()) {
+          <li class="nav-item d-flex align-items-center me-3">
+            <span class="text-white-50 small">{{ auth.profile()?.name || auth.profile()?.email }}</span>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-light btn-sm" (click)="logout()">Sign out</button>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <button class="btn btn-light btn-sm" (click)="login()">Sign in</button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="footer-vg mt-5 py-4">
+  <div class="container small d-flex justify-content-between flex-wrap">
+    <span>&copy; 2026 VendorGate SPA</span>
+    <span>Angular 21 &middot; Keycloak &middot; Authorization Code Flow + PKCE (public client)</span>
+  </div>
+</footer>

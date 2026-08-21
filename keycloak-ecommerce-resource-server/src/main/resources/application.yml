@@ -1,0 +1,83 @@
+server:
+  port: 8093
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ecommerce-resource-server
+
+  # --- MySQL 8 datasource -----------------------------------------------
+  datasource:
+    url: jdbc:mysql://localhost:3306/keycloak_ecommerce
+    username: root
+    password: localroot
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: keycloak-ecommerce-hikari
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+
+  # --- JPA / Hibernate -----------------------------------------------------
+  # IMPORTANT: Spring/Hibernate NEVER creates or drops schema objects.
+  # schema.sql / seed-data.sql under src/main/resources/db are run manually
+  # by the DBA via the mysql client (see README). ddl-auto=validate makes
+  # Hibernate fail fast at boot if the entities and the physical schema drift.
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+        default_schema: keycloak_ecommerce
+
+  # Never let Spring Boot auto-run schema/data scripts on startup either.
+  sql:
+    init:
+      mode: never
+
+  # --- OAuth2 Resource Server: validates JWTs issued by Keycloak 26 -------
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/keycloak-ecommerce}
+          # jwk-set-uri is auto-derived from issuer-uri (/protocol/openid-connect/certs)
+          # but can be pinned explicitly if Keycloak sits behind a different
+          # internal vs external hostname:
+          # jwk-set-uri: http://localhost:8080/realms/keycloak-ecommerce/protocol/openid-connect/certs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+
+logging:
+  level:
+    root: INFO
+    com.keycloak.ecommerce: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"

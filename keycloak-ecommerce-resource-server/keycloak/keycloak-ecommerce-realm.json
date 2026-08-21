@@ -1,0 +1,225 @@
+{
+  "realm": "keycloak-ecommerce",
+  "enabled": true,
+  "displayName": "Keycloak Ecommerce",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Full administrative access to the ecommerce catalog and order operations"
+      },
+      {
+        "name": "CUSTOMER",
+        "description": "Authenticated shopper: own cart, own orders, own checkout"
+      },
+      {
+        "name": "MANAGER",
+        "description": "Read/report access across orders and fulfillment (reserved for future use)"
+      }
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "ecommerce-audience",
+      "description": "Adds the keycloak-ecommerce-api client as an audience on issued access tokens",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "ecommerce-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "keycloak-ecommerce-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "keycloak-ecommerce-api",
+      "name": "Keycloak Ecommerce Resource Server",
+      "description": "Represents the Spring Boot resource server itself; used only as an audience target, not a token requestor.",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "enabled": true
+    },
+    {
+      "clientId": "keycloak-ecommerce-service",
+      "name": "Keycloak Ecommerce Service Client (machine-to-machine)",
+      "description": "Confidential client for OAuth2 Client Credentials grant \u2014 used from Postman/curl and from trusted backend services.",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": false,
+      "secret": "keycloak-ecommerce-service-secret",
+      "redirectUris": [],
+      "webOrigins": [],
+      "enabled": true,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "email",
+        "ecommerce-audience"
+      ]
+    },
+    {
+      "clientId": "keycloak-ecommerce-webapp",
+      "name": "Keycloak Ecommerce Web/Mobile Client",
+      "description": "Public client for user-facing login: Authorization Code + PKCE. directAccessGrants is also enabled so curl/Postman can obtain a user token quickly for dev testing (Resource Owner Password Credentials).",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8090/*",
+        "http://localhost:3000/*",
+        "http://localhost:8093/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8090",
+        "http://localhost:3000",
+        "http://localhost:8093"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "enabled": true,
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "email",
+        "ecommerce-audience"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin.user",
+      "email": "admin.user@keycloak-ecommerce.example",
+      "firstName": "Ava",
+      "lastName": "Administrator",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "AdminPass1!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "username": "alice.nguyen",
+      "email": "alice.nguyen@example.com",
+      "firstName": "Alice",
+      "lastName": "Nguyen",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "CustomerPass1!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CUSTOMER"
+      ]
+    },
+    {
+      "username": "brian.oconnor",
+      "email": "brian.oconnor@example.com",
+      "firstName": "Brian",
+      "lastName": "O'Connor",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "CustomerPass1!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CUSTOMER"
+      ]
+    },
+    {
+      "username": "carla.mendes",
+      "email": "carla.mendes@example.com",
+      "firstName": "Carla",
+      "lastName": "Mendes",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "CustomerPass1!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CUSTOMER"
+      ]
+    },
+    {
+      "username": "devon.patel",
+      "email": "devon.patel@example.com",
+      "firstName": "Devon",
+      "lastName": "Patel",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "CustomerPass1!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CUSTOMER"
+      ],
+      "attributes": {
+        "note": [
+          "Maps to customers.status = SUSPENDED in seed-data.sql for testing suspended-account handling"
+        ]
+      }
+    }
+  ]
+}

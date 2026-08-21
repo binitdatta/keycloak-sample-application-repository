@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — VendorGate{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h2>{{ vendor.legal_name }}</h2>
+    <p class="text-muted">
+        Vendor code <code>{{ vendor.vendor_code }}</code>
+        &middot; Status <span class="badge badge-role">{{ vendor.status }}</span>
+    </p>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-6">
+            <div class="card-vg p-3">
+                <h5>Purchase Orders</h5>
+                <table class="table table-sm align-middle">
+                    <thead><tr><th>PO #</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+                    <tbody>
+                    {% for po in pos %}
+                        <tr>
+                            <td>{{ po.po_number }}</td>
+                            <td>{{ po.description }}</td>
+                            <td>${{ "%.2f"|format(po.total_amount) }}</td>
+                            <td><span class="badge badge-role">{{ po.status }}</span></td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="text-muted">No purchase orders on file.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card-vg p-3">
+                <h5>Invoices</h5>
+                <table class="table table-sm align-middle">
+                    <thead><tr><th>Invoice #</th><th>Amount</th><th>Status</th><th>Submitted</th></tr></thead>
+                    <tbody>
+                    {% for inv in invoices %}
+                        <tr>
+                            <td>{{ inv.invoice_number }}</td>
+                            <td>${{ "%.2f"|format(inv.amount) }}</td>
+                            <td><span class="badge badge-role">{{ inv.status }}</span></td>
+                            <td>{{ inv.submitted_at.strftime("%Y-%m-%d") }}</td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="text-muted">No invoices submitted yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

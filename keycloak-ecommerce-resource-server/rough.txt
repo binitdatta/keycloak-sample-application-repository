@@ -1,0 +1,7 @@
+curl -sS http://localhost:8080/realms/keycloak-ecommerce/protocol/openid-connect/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "grant_type=password" \
+  -d "client_id=keycloak-ecommerce-webapp" \
+  -d "username=alice.nguyen" \
+  -d "password=CustomerPass1!" \
+  -d "scope=openid ecommerce-audience"

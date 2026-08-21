@@ -1,0 +1,103 @@
+<section class="hero-vg">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-5 fw-bold">The vendor portal, as a single-page app.</h1>
+        <p class="lead mt-3">
+          This Angular client talks directly to the same VendorGate backend as the
+          server-rendered site — but as a public, credential-free browser app that
+          proves its identity to Keycloak using PKCE instead of a client secret.
+        </p>
+        @if (!auth.authenticated()) {
+          <button class="btn btn-light btn-lg mt-2" (click)="login()">Sign in to your vendor account</button>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="mb-3">Why a public client needs PKCE</h2>
+  <p>
+    A confidential client (like the Flask server-rendered app) can hold a client
+    secret because it runs on a server nobody else can inspect. A single-page app
+    ships its entire bundle to the browser — any "secret" baked into it would be
+    visible in dev tools within seconds. PKCE (RFC 7636) solves this without a
+    secret at all: on login, this app generates a random <code>code_verifier</code>,
+    derives a <code>code_challenge</code> from it (SHA-256, base64url-encoded), and
+    sends only the challenge to Keycloak's <code>/authorize</code> endpoint. When the
+    authorization code comes back, Keycloak's token endpoint won't exchange it for
+    tokens unless this same browser tab presents the original verifier — closing the
+    gap that would otherwise let a stolen authorization code be redeemed by anyone.
+  </p>
+</section>
+
+<section class="container py-5">
+  <h2 class="mb-3">Request flow</h2>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="p-4 card-vg h-100">
+        <h6 class="fw-semibold mb-3">Sign-in</h6>
+        <div class="arch-step">
+          <strong>1. Browser &rarr; Keycloak</strong>
+          <p class="small text-muted mb-0">keycloak-js generates the PKCE pair and
+            redirects to <code>/authorize</code> with the challenge, state, and nonce.</p>
+        </div>
+        <div class="arch-step">
+          <strong>2. Keycloak &rarr; Browser</strong>
+          <p class="small text-muted mb-0">User authenticates on Keycloak's own page.</p>
+        </div>
+        <div class="arch-step mb-0">
+          <strong>3. Keycloak &rarr; Angular (redirect back)</strong>
+          <p class="small text-muted mb-0">keycloak-js exchanges the code for tokens
+            client-side, presenting the code_verifier — no client secret involved,
+            since this client is registered in Keycloak as <code>publicClient</code>.
+            Tokens are held in memory by keycloak-js, not written to localStorage.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="p-4 card-vg h-100">
+        <h6 class="fw-semibold mb-3">Calling the API</h6>
+        <div class="arch-step">
+          <strong>4. Angular &rarr; Flask (/api/*)</strong>
+          <p class="small text-muted mb-0">An HTTP interceptor attaches
+            <code>Authorization: Bearer &lt;access_token&gt;</code> to every request
+            bound for the Flask resource server, refreshing the token first if it's
+            close to expiry.</p>
+        </div>
+        <div class="arch-step mb-0">
+          <strong>5. Flask verifies independently</strong>
+          <p class="small text-muted mb-0">The Flask app fetches Keycloak's public
+            JWKS and verifies the token's signature, issuer, audience, and expiry
+            itself — it never trusts the browser's claim about who's logged in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="mb-3">Same realm, two clients, one API</h2>
+  <p class="text-muted">
+    Both this SPA and the server-rendered Flask site authenticate against the same
+    <code>vendorgate</code> Keycloak realm, as two distinct registered clients:
+  </p>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="p-3 card-vg h-100">
+        <h6 class="fw-semibold">vendorgate-webapp</h6>
+        <p class="small text-muted mb-0">Confidential client, Authorization Code +
+          PKCE, server-side session cookie. Used by the Flask-rendered pages.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 card-vg h-100">
+        <h6 class="fw-semibold">vendorgate-spa</h6>
+        <p class="small text-muted mb-0">Public client, Authorization Code + mandatory
+          PKCE, no secret, no session cookie — a bearer access token instead.
+          Used by this Angular app.</p>
+      </div>
+    </div>
+  </div>
+</section>

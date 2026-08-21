@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}VendorGate — Enterprise Vendor Access Portal{% endblock %}
+{% block content %}
+
+<section class="hero-vg">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold">A single, secure front door for every external vendor.</h1>
+                <p class="lead mt-3">
+                    VendorGate gives procurement teams one federated portal where onboarded
+                    vendors view purchase orders, submit invoices, and track payment status —
+                    without provisioning a single local password.
+                </p>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-light btn-lg mt-2">Sign in to your vendor account</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="mb-3">Business purpose</h2>
+    <p>
+        Enterprises that work with dozens or hundreds of external vendors typically end up
+        emailing spreadsheets back and forth, or granting one-off VPN access to internal
+        systems — both are slow, hard to audit, and a persistent source of credential sprawl.
+        VendorGate replaces that with a purpose-built extranet: vendors authenticate through
+        the enterprise's own identity provider, and every screen they see is scoped to their
+        own company's purchase orders and invoices only. Procurement and AP teams get a
+        centralized, auditable record of vendor interactions; vendors get a modern
+        self-service portal instead of another inbox thread.
+    </p>
+    <div class="row g-3 mt-2">
+        <div class="col-md-4">
+            <div class="p-3 card-vg h-100">
+                <h6 class="fw-semibold">For Procurement</h6>
+                <p class="small text-muted mb-0">One system of record for PO status and vendor
+                    contacts, with a full audit trail of every login and access event.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 card-vg h-100">
+                <h6 class="fw-semibold">For Accounts Payable</h6>
+                <p class="small text-muted mb-0">Vendors submit and track invoices directly
+                    against the correct PO, cutting down reconciliation email threads.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 card-vg h-100">
+                <h6 class="fw-semibold">For Security</h6>
+                <p class="small text-muted mb-0">No vendor passwords are ever stored by this
+                    application — authentication is fully delegated to Keycloak.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="mb-3">Architecture</h2>
+    <p>The application is deliberately split so that authentication, business data, and the
+        identity provider are three independently deployable, independently scalable pieces.</p>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="p-4 card-vg h-100">
+                <h6 class="fw-semibold mb-3">Request flow</h6>
+                <div class="arch-step">
+                    <strong>1. Browser &rarr; Flask</strong>
+                    <p class="small text-muted mb-0">Anonymous request hits a protected route;
+                        no session cookie is present.</p>
+                </div>
+                <div class="arch-step">
+                    <strong>2. Flask &rarr; Keycloak (/authorize)</strong>
+                    <p class="small text-muted mb-0">Authlib generates a PKCE code_verifier and
+                        S256 code_challenge, plus state and nonce, and redirects the browser.</p>
+                </div>
+                <div class="arch-step">
+                    <strong>3. Keycloak &rarr; Browser</strong>
+                    <p class="small text-muted mb-0">User authenticates directly against
+                        Keycloak (credentials never transit the Flask app).</p>
+                </div>
+                <div class="arch-step">
+                    <strong>4. Keycloak &rarr; Flask (/auth/callback)</strong>
+                    <p class="small text-muted mb-0">Authorization code is returned; Flask
+                        exchanges it server-side at the token endpoint, presenting the original
+                        code_verifier so Keycloak can validate the PKCE challenge.</p>
+                </div>
+                <div class="arch-step">
+                    <strong>5. Flask &rarr; MySQL</strong>
+                    <p class="small text-muted mb-0">The verified <code>sub</code> claim is
+                        matched against <code>vendor_contacts</code> via SQLAlchemy to resolve
+                        vendor scope and portal role.</p>
+                </div>
+                <div class="arch-step mb-0">
+                    <strong>6. Flask session established</strong>
+                    <p class="small text-muted mb-0">A signed, HttpOnly session cookie is set;
+                        subsequent requests are authorized from that session, not from tokens
+                        exposed to JavaScript.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="p-4 card-vg h-100">
+                <h6 class="fw-semibold mb-3">Component layout</h6>
+                <ul class="small text-muted">
+                    <li><strong>Keycloak 26</strong> — dedicated <code>vendorgate</code> realm,
+                        confidential client, realm roles mapped into tokens.</li>
+                    <li><strong>Flask application factory</strong> — <code>auth</code> blueprint
+                        (OIDC/PKCE) and <code>main</code> blueprint (business routes), decoupled
+                        via Flask-SQLAlchemy and Authlib extension instances.</li>
+                    <li><strong>MySQL 8</strong> — DBA-owned schema (DDL checked in separately,
+                        never issued by the app); vendors, vendor_contacts, purchase_orders,
+                        invoices, audit_log.</li>
+                    <li><strong>Session store</strong> — server-side Flask session, signed with
+                        <code>SECRET_KEY</code>; only an opaque cookie reaches the browser.</li>
+                </ul>
+                <h6 class="fw-semibold mt-3">Route protection model</h6>
+                <p class="small text-muted mb-0">
+                    <code>@login_required</code> enforces authentication;
+                    <code>@roles_required("vendor_admin")</code> additionally checks the
+                    <code>realm_access.roles</code> claim carried in the ID token, so
+                    authorization is claims-driven rather than hard-coded per user.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="mb-3">Key concepts</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <h6 class="fw-semibold">Authorization Code Flow</h6>
+            <p class="small text-muted">The OAuth 2.0 flow used for confidential,
+                server-side web apps: the browser only ever sees a short-lived authorization
+                code, never an access or ID token, and the actual token exchange happens
+                server-to-server between Flask and Keycloak's token endpoint.</p>
+        </div>
+        <div class="col-md-6">
+            <h6 class="fw-semibold">PKCE (RFC 7636)</h6>
+            <p class="small text-muted">Proof Key for Code Exchange binds the authorization
+                request to the token exchange with a cryptographically random verifier/challenge
+                pair, closing the authorization-code-interception gap even for confidential
+                clients — defense in depth on top of the client secret.</p>
+        </div>
+        <div class="col-md-6">
+            <h6 class="fw-semibold">Flask server-side session</h6>
+            <p class="small text-muted">Post-login state (identity, roles, vendor scope) lives
+                in a signed, HttpOnly, SameSite=Lax session cookie — never in localStorage or a
+                JS-readable cookie, which removes an entire class of XSS token-theft risk.</p>
+        </div>
+        <div class="col-md-6">
+            <h6 class="fw-semibold">RP-Initiated Logout</h6>
+            <p class="small text-muted">Signing out clears the local Flask session and then
+                redirects to Keycloak's <code>end_session</code> endpoint with an
+                <code>id_token_hint</code>, so the Keycloak SSO session is terminated too —
+                not just the application session.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="mb-3">Technology stack</h2>
+    <span class="tech-pill">Python 3.12</span>
+    <span class="tech-pill">Flask 3.1</span>
+    <span class="tech-pill">Authlib (OIDC client)</span>
+    <span class="tech-pill">Keycloak 26</span>
+    <span class="tech-pill">OAuth 2.0 Authorization Code + PKCE</span>
+    <span class="tech-pill">SQLAlchemy 2.0</span>
+    <span class="tech-pill">MySQL 8</span>
+    <span class="tech-pill">PyMySQL</span>
+    <span class="tech-pill">Bootstrap 5</span>
+    <span class="tech-pill">Flask-Talisman (security headers)</span>
+    <span class="tech-pill">Gunicorn</span>
+</section>
+
+{% endblock %}

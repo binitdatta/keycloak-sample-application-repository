@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Vendor Admin — VendorGate{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h2>Vendor Contacts</h2>
+    <p class="text-muted small">Visible only to identities carrying the <code>vendor_admin</code> realm role.</p>
+    <div class="card-vg p-3">
+        <table class="table table-sm align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Last login</th></tr></thead>
+            <tbody>
+            {% for c in contacts %}
+                <tr>
+                    <td>{{ c.full_name }}</td>
+                    <td>{{ c.email }}</td>
+                    <td><span class="badge badge-role">{{ c.portal_role }}</span></td>
+                    <td>{{ "Yes" if c.is_active else "No" }}</td>
+                    <td>{{ c.last_login_at.strftime("%Y-%m-%d %H:%M") if c.last_login_at else "—" }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,202 @@
+/* Aurelia Financial Services — Keycloak 26.7.1
+   Premium login branding. Authentication behavior is untouched. */
+
+:root {
+    --aurelia-navy: #071c33;
+    --aurelia-blue: #0b71d1;
+    --aurelia-cyan: #21c6d8;
+    --aurelia-border: #dbe5ef;
+    --aurelia-muted: #63758b;
+}
+
+html, body, .login-pf, .login-pf body {
+    min-height: 100%;
+}
+
+body,
+.login-pf body {
+    margin: 0 !important;
+    background:
+        linear-gradient(90deg, rgba(2,12,28,.04), rgba(2,12,28,.10)),
+        url("../img/aurelia-login-background.png") center center / cover fixed no-repeat !important;
+}
+
+/* Remove every inherited Keycloak wordmark/logo from the login header. */
+#kc-header-wrapper,
+#kc-header-wrapper *,
+.kc-logo-text,
+.kc-logo-text span,
+#kc-logo-wrapper,
+#kc-logo-wrapper *,
+.pf-v5-c-brand {
+    color: transparent !important;
+    text-shadow: none !important;
+    font-size: 0 !important;
+}
+
+#kc-header-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    min-height: 88px !important;
+    padding: 0 !important;
+    margin: 0 0 16px !important;
+    background: none !important;
+    background-image: none !important;
+    overflow: visible !important;
+}
+
+#kc-header-wrapper::before {
+    content: "" !important;
+    display: block !important;
+    width: 360px !important;
+    max-width: 88% !important;
+    height: 82px !important;
+    background: url("../img/aurelia-logo-dark.svg") left center / contain no-repeat !important;
+}
+
+#kc-header-wrapper img,
+#kc-header-wrapper svg:not([data-aurelia]),
+#kc-header-wrapper .kc-logo-text {
+    display: none !important;
+}
+
+/* Full-height container with login card docked to the right. */
+.pf-v5-c-login,
+.pf-v5-c-login__container {
+    background: transparent !important;
+}
+
+.pf-v5-c-login {
+    min-height: 100vh !important;
+}
+
+.pf-v5-c-login__container {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 5vh 7vw !important;
+    box-sizing: border-box !important;
+}
+
+#kc-header {
+    position: absolute !important;
+    top: 7vh !important;
+    right: 7vw !important;
+    width: min(510px, 88vw) !important;
+    z-index: 3 !important;
+}
+
+.pf-v5-c-login__main,
+.card-pf {
+    width: min(510px, 88vw) !important;
+    max-width: 510px !important;
+    margin: 95px 0 0 auto !important;
+    padding: 38px 42px 40px !important;
+    border: 1px solid rgba(255,255,255,.72) !important;
+    border-radius: 26px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow:
+        0 32px 90px rgba(1,19,43,.28),
+        0 4px 18px rgba(1,19,43,.10) !important;
+    backdrop-filter: blur(14px) !important;
+}
+
+.pf-v5-c-login__main-header {
+    padding-bottom: 1.2rem !important;
+}
+
+#kc-page-title,
+.pf-v5-c-login__main-header .pf-v5-c-title {
+    color: var(--aurelia-navy) !important;
+    font-size: 2rem !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.035em !important;
+}
+
+.pf-v5-c-form__label-text,
+.pf-v5-c-check__label {
+    color: #20344e !important;
+    font-weight: 700 !important;
+}
+
+.pf-v5-c-form-control {
+    min-height: 48px !important;
+    border-radius: 11px !important;
+    border-color: #c9d6e4 !important;
+    background: #fbfdff !important;
+    transition: box-shadow .16s ease, border-color .16s ease !important;
+}
+
+.pf-v5-c-form-control:focus-within {
+    border-color: var(--aurelia-blue) !important;
+    box-shadow: 0 0 0 4px rgba(11,113,209,.12) !important;
+}
+
+.pf-v5-c-button.pf-m-primary,
+#kc-login {
+    min-height: 48px !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, var(--aurelia-blue), var(--aurelia-cyan)) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 10px 24px rgba(11,113,209,.22) !important;
+}
+
+.pf-v5-c-button.pf-m-primary:hover,
+#kc-login:hover {
+    filter: brightness(.96) !important;
+    transform: translateY(-1px) !important;
+}
+
+a {
+    color: var(--aurelia-blue) !important;
+    font-weight: 650 !important;
+}
+
+a:hover {
+    color: #0755a0 !important;
+}
+
+.pf-v5-c-alert {
+    border-radius: 12px !important;
+}
+
+#kc-info-wrapper,
+#kc-form-options,
+#kc-registration {
+    color: var(--aurelia-muted) !important;
+}
+
+/* Narrow screens: keep the Aurelia visual language but prioritize usability. */
+@media (max-width: 900px) {
+    body,
+    .login-pf body {
+        background:
+            linear-gradient(160deg, #06172e 0%, #0b559f 33%, #eef6fc 33%, #ffffff 100%) !important;
+    }
+
+    .pf-v5-c-login__container {
+        justify-content: center !important;
+        padding: 4vh 24px !important;
+    }
+
+    #kc-header {
+        position: static !important;
+        width: min(510px, 88vw) !important;
+        margin: 0 auto 10px !important;
+    }
+
+    #kc-header-wrapper::before {
+        background-image: url("../img/aurelia-logo-light.svg") !important;
+    }
+
+    .pf-v5-c-login__main,
+    .card-pf {
+        margin: 0 auto !important;
+    }
+}

@@ -1,0 +1,26 @@
+<div class="container py-4" style="max-width: 640px;">
+  <h2>My Profile</h2>
+  @if (me(); as m) {
+    <div class="card-vg p-4 mt-3">
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Full name</dt><dd class="col-sm-8">{{ m.fullName }}</dd>
+        <dt class="col-sm-4">Email</dt><dd class="col-sm-8">{{ m.email }}</dd>
+        <dt class="col-sm-4">Portal role</dt>
+        <dd class="col-sm-8"><span class="badge badge-role">{{ m.portalRole }}</span></dd>
+        <dt class="col-sm-4">Keycloak subject</dt>
+        <dd class="col-sm-8"><code class="small">{{ m.sub }}</code></dd>
+        <dt class="col-sm-4">Realm roles (from token)</dt>
+        <dd class="col-sm-8">
+          @for (r of m.roles; track r) {
+            <span class="badge badge-role me-1">{{ r }}</span>
+          }
+        </dd>
+      </dl>
+    </div>
+    <p class="small text-muted mt-3">
+      This data came from <code>GET /api/me</code>, verified server-side by the
+      Flask resource server from the Bearer token's signature — not read directly
+      from the token in the browser.
+    </p>
+  }
+</div>

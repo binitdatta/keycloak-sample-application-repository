@@ -1,0 +1,107 @@
+# =============================================================================
+# keycloak-sample-application-repository — root .gitignore
+# Covers: Python/Flask (vendorgate), Angular/Node (vendorgate-spa),
+# Keycloak custom themes, Java/.NET resource servers, plus IDE/OS noise.
+# =============================================================================
+
+# --- Secrets / environment — NEVER commit these ------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+secrets/
+**/application-secrets*.yml
+**/application-secrets*.properties
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+.venv/
+venv/
+env/
+ENV/
+instance/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+.python-version
+
+# --- Node / Angular / TypeScript ---------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.angular/
+dist/
+out-tsc/
+.sass-cache/
+connect.lock
+libpeerconnection.log
+testem.log
+typings/
+*.tsbuildinfo
+
+# --- Java / Maven / Gradle (in case of Spring Boot or similar sub-projects) --
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# --- .NET ----------------------------------------------------------------
+bin/
+obj/
+*.user
+*.suo
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# --- Keycloak -----------------------------------------------------------
+# Real/exported realm files often carry live client secrets or admin
+# credentials during local testing — keep example/template exports only.
+*-realm-export.json
+!**/keycloak/*-realm.json
+KeyCloak_Custom_Themes/**/target/
+KeyCloak_Custom_Themes/**/*.jar
+
+# --- Databases / local data --------------------------------------------------
+*.sqlite3
+*.db
+mysql-data/
+*.sql.bak
+
+# --- IDEs ----------------------------------------------------------------
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+*.code-workspace
+
+# --- macOS ----------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# --- Misc build/output --------------------------------------------------
+*.tgz
+*.zip
+*.tar.gz
+coverage/

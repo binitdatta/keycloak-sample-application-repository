@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="100" viewBox="0 0 520 100">
+  <g transform="translate(3 8)">
+    <path d="M8 76 L48 4 L88 76 H68 L48 38 L28 76 Z" fill="#0B71D1"/>
+    <path d="M31 76 L48 45 L65 76 Z" fill="#21C6D8"/>
+  </g>
+  <text x="112" y="48" font-family="Arial,Helvetica,sans-serif" font-size="33" font-weight="700" letter-spacing="2" fill="#071C33">AURELIA</text>
+  <text x="114" y="76" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="3.1" fill="#0B71D1">FINANCIAL SERVICES</text>
+</svg>

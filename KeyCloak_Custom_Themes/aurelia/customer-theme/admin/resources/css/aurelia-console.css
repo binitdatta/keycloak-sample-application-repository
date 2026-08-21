@@ -1,0 +1,57 @@
+/* Aurelia Financial Services — Account/Admin console skin */
+:root {
+  --aurelia-navy: #071c33;
+  --aurelia-blue: #0b71d1;
+  --aurelia-cyan: #21c6d8;
+  --pf-v5-global--primary-color--100: #0b71d1;
+  --pf-v5-global--primary-color--200: #075aa8;
+  --pf-v5-global--link--Color: #0b71d1;
+  --pf-v5-global--link--Color--hover: #075aa8;
+}
+
+.pf-v5-c-masthead {
+  background: linear-gradient(110deg, #06172d, #0a4e91) !important;
+  box-shadow: 0 4px 20px rgba(2,25,51,.20);
+}
+
+.pf-v5-c-masthead .pf-v5-c-brand img,
+.pf-v5-c-masthead img {
+  max-height: 46px !important;
+  width: auto !important;
+}
+
+.pf-v5-c-page__sidebar {
+  background: #071c33 !important;
+}
+
+.pf-v5-c-nav__link {
+  color: rgba(255,255,255,.82) !important;
+  border-radius: 9px !important;
+  margin: 2px 9px !important;
+}
+
+.pf-v5-c-nav__link:hover,
+.pf-v5-c-nav__link.pf-m-current {
+  color: #fff !important;
+  background: linear-gradient(90deg, rgba(11,113,209,.82), rgba(33,198,216,.28)) !important;
+}
+
+.pf-v5-c-page__main-section {
+  background: #f5f8fc !important;
+}
+
+.pf-v5-c-card {
+  border: 1px solid #dbe5ef !important;
+  border-radius: 16px !important;
+  box-shadow: 0 9px 28px rgba(7,28,51,.07) !important;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  background: linear-gradient(135deg, #0b71d1, #21c6d8) !important;
+  border-color: transparent !important;
+  border-radius: 9px !important;
+}
+
+.pf-v5-c-title {
+  color: #071c33 !important;
+}
