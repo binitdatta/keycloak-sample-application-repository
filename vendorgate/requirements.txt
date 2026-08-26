@@ -10,4 +10,4 @@ requests==2.32.3
 Flask-WTF==1.2.2
 Flask-Talisman==1.1.0
 PyJWT==2.10.1
-Flask-Cors==5.0.0
+Flask-Cors==5.a0.0
